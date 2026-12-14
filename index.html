@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warehouse Pro - Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#182b40}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#14283f;color:white;padding:24px 15px}
+.brand{font-size:20px;font-weight:bold;margin:5px 10px 35px}
+.brand span{color:#55d6c2}
+.menu-title{font-size:11px;color:#9eb0c3;margin:20px 10px 10px}
+.menu a{display:block;color:#d7e2ed;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+.menu a.active,.menu a:hover{background:#29445f;color:white}
+.main{flex:1;min-width:0;padding:25px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.top h2{margin:0;font-size:23px}
+.user{background:white;padding:10px 15px;border-radius:10px;font-size:13px}
+.subtitle{color:#738195;font-size:13px;margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:white;border-radius:12px;padding:19px;box-shadow:0 2px 10px #14283f0a}
+.card .label{font-size:12px;color:#718096}
+.card h2{font-size:26px;margin:12px 0 5px}
+.green{color:#159c91}.orange{color:#e99b30}.red{color:#df5252}
+.panel{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 10px #14283f0a}
+.panel h3{margin:0 0 8px;font-size:16px}
+.legend{font-size:12px;color:#718096;margin:15px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chart{height:180px;display:flex;align-items:end;justify-content:space-around;border-bottom:1px solid #e8edf2;padding:10px 0}
+.day{height:100%;display:flex;align-items:end;gap:5px}
+.bar{width:13px;border-radius:5px 5px 0 0;background:#159c91}
+.bar.out{background:#f3a638}
+.day-label{font-size:11px;color:#7b8796;text-align:center;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #edf0f4}
+th{color:#718096;font-weight:normal}
+.status{padding:5px 9px;border-radius:20px;background:#fff2d9;color:#bd7c16;font-size:11px}
+.status.bad{background:#ffe7e7;color:#d34b4b}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:190px}}
+@media(max-width:600px){
+.layout{display:block}
+.sidebar{width:100%;padding:14px}
+.brand{margin:5px 5px 12px}
+.menu-title{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu a{white-space:nowrap;font-size:12px;padding:10px}
+.main{padding:17px 12px}
+.top h2{font-size:20px}
+.cards{gap:9px}
+.card{padding:13px}
+.card h2{font-size:22px}
+.panel{padding:14px;overflow-x:auto}
+table{min-width:450px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">WAREHOUSE <span>PRO</span></div>
+<div class="menu-title">MENU UTAMA</div>
+<nav class="menu">
+<a class="active" href="#dashboard">▦ Dashboard</a>
+<a href="#barang">▣ Data Barang</a>
+<a href="#masuk">＋ Barang Masuk</a>
+<a href="#keluar">－ Barang Keluar</a>
+<a href="#stok">▤ Kartu Stok</a>
+<a href="#gudang">▥ Manajemen Gudang</a>
+<a href="#laporan">▧ Laporan</a>
+</nav>
+</aside>
+<main class="main" id="dashboard">
+<header class="top">
+<div>
+<h2>Dashboard</h2>
+<div class="subtitle">Ringkasan aktivitas gudang Anda</div>
+</div>
+<div class="user">Admin Gudang ▾</div>
+</header>
+<section class="cards">
+<div class="card"><div class="label">Total Produk</div><h2>1.250</h2><div class="green">Data contoh</div></div>
+<div class="card"><div class="label">Total Stok</div><h2>8.450</h2><div class="green">Unit tersedia</div></div>
+<div class="card"><div class="label">Stok Menipis</div><h2 class="orange">18</h2><div class="orange">Perlu diperiksa</div></div>
+<div class="card"><div class="label">Stok Habis</div><h2 class="red">5</h2><div class="red">Perlu pengadaan</div></div>
+</section>
+<section class="panel">
+<h3>Grafik Barang Masuk dan Keluar</h3>
+<div class="legend">
+<span class="dot" style="background:#159c91"></span> Masuk
+&nbsp;&nbsp;
+<span class="dot" style="background:#f3a638"></span> Keluar
+</div>
+<div class="chart">
+<div class="day"><div class="bar" style="height:65%"></div><div class="bar out" style="height:35%"></div></div>
+<div class="day"><div class="bar" style="height:80%"></div><div class="bar out" style="height:50%"></div></div>
+<div class="day"><div class="bar" style="height:55%"></div><div class="bar out" style="height:40%"></div></div>
+<div class="day"><div class="bar" style="height:90%"></div><div class="bar out" style="height:65%"></div></div>
+<div class="day"><div class="bar" style="height:70%"></div><div class="bar out" style="height:45%"></div></div>
+<div class="day"><div class="bar" style="height:85%"></div><div class="bar out" style="height:55%"></div></div>
+<div class="day"><div class="bar" style="height:60%"></div><div class="bar out" style="height:30%"></div></div>
+</div>
+<div style="display:flex;justify-content:space-around">
+<div class="day-label">Sen</div><div class="day-label">Sel</div>
+<div class="day-label">Rab</div><div class="day-label">Kam</div>
+<div class="day-label">Jum</div><div class="day-label">Sab</div>
+<div class="day-label">Min</div>
+</div>
+</section>
+<section class="panel">
+<h3>Daftar Peringatan Stok</h3>
+<p class="subtitle">Produk yang membutuhkan perhatian</p>
+<table>
+<thead><tr><th>Nama Barang</th><th>Stok</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Minyak Goreng</td><td>4 Liter</td><td><span class="status">Menipis</span></td></tr>
+<tr><td>Gula Pasir</td><td>0 Kg</td><td><span class="status bad">Habis</span></td></tr>
+<tr><td>Beras Premium</td><td>8 Kg</td><td><span class="status">Menipis</span></td></tr>
+</tbody>
+</table>
+</section>
+<footer class="subtitle">Warehouse Pro © 2026 | Sistem Manajemen Gudang</footer>
+</main>
+</div>
+</body>
+</html>
