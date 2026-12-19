@@ -124,5 +124,26 @@ table{min-width:450px}
 <footer class="subtitle">Warehouse Pro © 2026 | Sistem Manajemen Gudang</footer>
 </main>
 </div>
+  
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://iqczsirzenlizhajtsik.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_NeEMPIbVTcWuhGESEdd_lw_AXxGgvJs';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// Simpan koneksi agar bisa digunakan
+// oleh fitur-fitur Warehouse Pro
+window.db = db;
+
+console.log('Warehouse Pro: Supabase client siap');
+</script>
+
 </body>
 </html>
