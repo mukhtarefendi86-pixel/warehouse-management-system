@@ -54,6 +54,13 @@ th{color:#718096;font-weight:normal}
 .card h2{font-size:22px}
 .panel{padding:14px;overflow-x:auto}
 table{min-width:450px}
+}/* NAVIGASI HALAMAN */
+.main.show-barang > * {
+    display: none;
+}
+
+.main.show-barang > #barang {
+    display: block;
 }
 </style>
 </head>
@@ -156,7 +163,29 @@ const db = window.supabase.createClient(
 // oleh fitur-fitur Warehouse Pro
 window.db = db;
 
-console.log('Warehouse Pro: Supabase client siap');
+console.log('Warehouse Pro: Supabase client siap');// NAVIGASI DASHBOARD DAN DATA BARANG
+document.querySelectorAll('.menu a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        const tujuan = this.getAttribute('href');
+        const halaman = document.querySelector('.main');
+
+        if (tujuan === '#barang') {
+            e.preventDefault();
+            halaman.classList.add('show-barang');
+        } else if (tujuan === '#dashboard') {
+            e.preventDefault();
+            halaman.classList.remove('show-barang');
+        } else {
+            return;
+        }
+
+        document.querySelectorAll('.menu a').forEach(menu => {
+            menu.classList.remove('active');
+        });
+
+        this.classList.add('active');
+    });
+});
 </script>
 
 </body>
