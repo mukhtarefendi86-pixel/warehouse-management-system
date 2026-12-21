@@ -284,6 +284,61 @@ document.querySelectorAll('.menu a').forEach(link => {
         this.classList.add('active');
     });
 });
+// LOGIN WAREHOUSE PRO DENGAN SUPABASE
+
+const loginForm = document.getElementById('loginForm');
+const loginMessage = document.getElementById('loginMessage');
+
+loginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const tombol = loginForm.querySelector('button');
+
+    tombol.disabled = true;
+    tombol.textContent = 'Memeriksa...';
+    loginMessage.textContent = '';
+
+    const { data, error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    tombol.disabled = false;
+    tombol.textContent = 'MASUK';
+
+    if (error) {
+        loginMessage.textContent = 'Login gagal: ' + error.message;
+        return;
+    }
+
+    document.body.classList.add('authenticated');
+    loginForm.reset();
+});
+
+// PERIKSA STATUS LOGIN
+
+async function periksaLogin() {
+    const { data, error } = await db.auth.getSession();
+
+    document.body.classList.toggle(
+        'authenticated',
+        !error && !!data.session
+    );
+}
+
+periksaLogin();
+
+// PANTAU PERUBAHAN STATUS LOGIN
+
+db.auth.onAuthStateChange((event, session) => {
+    document.body.classList.toggle(
+        'authenticated',
+        !!session
+    );
+});
+
 </script>
 
 </body>
