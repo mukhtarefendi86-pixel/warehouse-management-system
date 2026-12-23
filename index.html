@@ -157,12 +157,60 @@ body.authenticated .login-screen {
         required>
 
       <button type="submit">MASUK</button>
+    
     </form>
 
     <p id="loginMessage" class="login-message"></p>
 
+    <div style="margin-top:20px;text-align:left">
+      <p style="font-size:14px;color:#738195;line-height:1.6">
+        Sudah punya akun tetapi lupa password?
+        Jangan khawatir. Tekan tombol di bawah untuk menerima
+        tautan pengaturan ulang password melalui email.
+      </p>
+
+      <button type="button" id="forgotPasswordBtn"
+        style="background:#e99b30">
+        GANTI PASSWORD
+      </button>
+    </div>
+
+
   </div>
 </div>
+<div id="resetPasswordScreen" class="login-screen" style="display:none">
+  <div class="login-box">
+    <img src="logo-warehouse-pro.png"
+         class="login-logo"
+         alt="Warehouse Pro">
+
+    <h2>Buat Password Baru</h2>
+    <p>Masukkan password baru untuk akun Anda.</p>
+
+    <form id="resetPasswordForm">
+      <input
+        type="password"
+        id="newPassword"
+        placeholder="Password baru (minimal 6 karakter)"
+        minlength="6"
+        required>
+
+      <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Ulangi password baru"
+        minlength="6"
+        required>
+
+      <button type="submit" id="savePasswordBtn">
+        SIMPAN PASSWORD BARU
+      </button>
+    </form>
+
+    <p id="resetMessage" class="login-message"></p>
+  </div>
+</div>
+
 <div class="layout">
 <aside class="sidebar">
 <div class="brand">WAREHOUSE <span>PRO</span></div>
