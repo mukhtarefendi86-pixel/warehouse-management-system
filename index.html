@@ -387,6 +387,127 @@ db.auth.onAuthStateChange((event, session) => {
     );
 });
 
+// FITUR PEMULIHAN PASSWORD WAREHOUSE PRO
+
+const forgotPasswordBtn =
+  document.getElementById('forgotPasswordBtn');
+
+const resetScreen =
+  document.getElementById('resetPasswordScreen');
+
+const loginScreen =
+  document.querySelector('.login-screen');
+
+const resetForm =
+  document.getElementById('resetPasswordForm');
+
+const resetMessage =
+  document.getElementById('resetMessage');
+
+// KIRIM EMAIL PEMULIHAN PASSWORD
+forgotPasswordBtn.addEventListener('click', async function() {
+  const email =
+    document.getElementById('loginEmail').value.trim();
+
+  if (!email) {
+    loginMessage.textContent =
+      'Masukkan email terlebih dahulu.';
+    return;
+  }
+
+  forgotPasswordBtn.disabled = true;
+  forgotPasswordBtn.textContent = 'MENGIRIM...';
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+
+    if (error) throw error;
+
+    loginMessage.style.color = '#159c91';
+    loginMessage.textContent =
+      'Jika email terdaftar, silakan periksa kotak masuk atau folder spam untuk tautan pemulihan.';
+  } catch (error) {
+    loginMessage.style.color = '#d34b4b';
+    loginMessage.textContent =
+      'Gagal mengirim email: ' + error.message;
+  } finally {
+    forgotPasswordBtn.disabled = false;
+    forgotPasswordBtn.textContent = 'GANTI PASSWORD';
+  }
+});
+
+// TAMPILKAN FORM PASSWORD BARU
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    document.body.classList.remove('authenticated');
+    loginScreen.style.display = 'none';
+    resetScreen.style.display = 'flex';
+  }
+});
+
+// SIMPAN PASSWORD BARU
+resetForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const password =
+    document.getElementById('newPassword').value;
+
+  const confirmation =
+    document.getElementById('confirmPassword').value;
+
+  if (password.length < 6) {
+    resetMessage.textContent =
+      'Password minimal 6 karakter.';
+    return;
+  }
+
+  if (password !== confirmation) {
+    resetMessage.textContent =
+      'Konfirmasi password tidak sama.';
+    return;
+  }
+
+  const button =
+    document.getElementById('savePasswordBtn');
+
+  button.disabled = true;
+  button.textContent = 'MENYIMPAN...';
+
+  try {
+    const { error } = await db.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+
+    resetMessage.style.color = '#159c91';
+    resetMessage.textContent =
+      'Password berhasil diperbarui.';
+
+    await db.auth.signOut();
+
+    setTimeout(() => {
+      resetScreen.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      resetForm.reset();
+
+      loginMessage.style.color = '#159c91';
+      loginMessage.textContent =
+        'Password berhasil diubah. Silakan login kembali.';
+    }, 1500);
+
+  } catch (error) {
+    resetMessage.style.color = '#d34b4b';
+    resetMessage.textContent =
+      'Gagal memperbarui password: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'SIMPAN PASSWORD BARU';
+  }
+});
+
 </script>
 
 </body>
