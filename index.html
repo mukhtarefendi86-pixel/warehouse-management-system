@@ -280,7 +280,10 @@ body.authenticated .login-screen {
 <h2>Dashboard</h2>
 <div class="subtitle">Ringkasan aktivitas gudang Anda</div>
 </div>
-<div class="user">Admin Gudang ▾</div>
+<div class="user">
+  Admin Gudang
+  <button type="button" id="logoutBtn">KELUAR</button>
+</div>
 </header>
 <section class="cards">
 <div class="card"><div class="label">Total Produk</div><h2>1.250</h2><div class="green">Data contoh</div></div>
@@ -568,7 +571,26 @@ function togglePassword(inputId, button) {
         button.textContent = '👁';
         button.setAttribute('aria-label', 'Lihat password');
     }
-}
+}// FUNGSI KELUAR DARI WAREHOUSE PRO
+const logoutBtn = document.getElementById('logoutBtn');
+
+logoutBtn.addEventListener('click', async function () {
+  logoutBtn.disabled = true;
+  logoutBtn.textContent = 'MEMPROSES...';
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert('Gagal keluar: ' + error.message);
+    logoutBtn.disabled = false;
+    logoutBtn.textContent = 'KELUAR';
+    return;
+  }
+
+  document.body.classList.remove('authenticated');
+  logoutBtn.disabled = false;
+  logoutBtn.textContent = 'KELUAR';
+});
 </script>
 
 </body>
