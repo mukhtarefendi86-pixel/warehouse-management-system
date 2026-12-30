@@ -352,14 +352,13 @@ const SUPABASE_URL = 'https://iqczsirzenlizhajtsik.supabase.co';
 
 const SUPABASE_KEY = 'sb_publishable_NeEMPIbVTcWuhGESEdd_lw_AXxGgvJs';
 
-const db = window.supabase.createClient(
+window.db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
 // Simpan koneksi agar bisa digunakan
 // oleh fitur-fitur Warehouse Pro
-window.db = db;
 
 console.log('Warehouse Pro: Supabase client siap');// NAVIGASI DASHBOARD DAN DATA BARANG
 document.querySelectorAll('.menu a').forEach(link => {
