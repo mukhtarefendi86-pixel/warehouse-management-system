@@ -362,7 +362,7 @@ const db = window.supabase.createClient(
 window.db = db;
 
 console.log('Warehouse Pro: Supabase client siap');// NAVIGASI DASHBOARD DAN DATA BARANG
-document.querySelectorAll('.menu a').forEach(link => {
+document.querySelectorAll('.sidebar nav a').forEach(link => {
     link.addEventListener('click', function(e) {
         const tujuan = this.getAttribute('href');
         const halaman = document.querySelector('.main');
@@ -377,7 +377,7 @@ document.querySelectorAll('.menu a').forEach(link => {
             return;
         }
 
-        document.querySelectorAll('.menu a').forEach(menu => {
+        document.querySelectorAll('.sidebar nav a').forEach(menu => {
             menu.classList.remove('active');
         });
 
