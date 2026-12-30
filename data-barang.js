@@ -37,7 +37,50 @@
     </div>
 
     <p id="wpMessage" class="subtitle">Memeriksa data...</p>
+<button id="wpAddButton" type="button"
+  style="padding:11px 18px;margin:12px 0;background:#17324f;color:white;border:0;border-radius:8px;font-weight:bold">
+  + Tambah Barang
+</button>
 
+<form id="wpAddForm" style="display:none;padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0">
+
+  <h3>Tambah Barang Baru</h3>
+
+  <label>SKU / Kode Barang</label>
+  <input id="wpNewSku" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Nama Barang</label>
+  <input id="wpNewName" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Barcode (opsional)</label>
+  <input id="wpNewBarcode" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Kategori</label>
+  <select id="wpNewCategory" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+
+  <label>Satuan</label>
+  <select id="wpNewUnit" required style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+
+  <label>Harga Beli</label>
+  <input id="wpNewPurchase" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Harga Jual</label>
+  <input id="wpNewSale" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Stok Minimum</label>
+  <input id="wpNewMinimum" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Deskripsi</label>
+  <textarea id="wpNewDescription" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></textarea>
+
+  <button type="submit" style="padding:11px 18px;background:#16834a;color:white;border:0;border-radius:8px">
+    Simpan Barang
+  </button>
+
+  <button id="wpCancelAdd" type="button" style="padding:11px 18px;margin-left:5px">
+    Batal
+  </button>
+</form>
     <div style="overflow-x:auto">
       <table style="width:100%;border-collapse:collapse;min-width:550px">
         <thead>
@@ -61,7 +104,28 @@
   const categorySelect = document.getElementById("wpCategory");
   const message = document.getElementById("wpMessage");
   const rows = document.getElementById("wpRows");
+  const addButton = document.getElementById("wpAddButton");
+  const addForm = document.getElementById("wpAddForm");
+  const cancelAdd = document.getElementById("wpCancelAdd");
 
+  const newSku = document.getElementById("wpNewSku");
+  const newName = document.getElementById("wpNewName");
+  const newBarcode = document.getElementById("wpNewBarcode");
+  const newCategory = document.getElementById("wpNewCategory");
+  const newUnit = document.getElementById("wpNewUnit");
+  const newPurchase = document.getElementById("wpNewPurchase");
+  const newSale = document.getElementById("wpNewSale");
+  const newMinimum = document.getElementById("wpNewMinimum");
+  const newDescription = document.getElementById("wpNewDescription");
+
+  addButton.addEventListener("click", () => {
+    addForm.style.display = "block";
+  });
+
+  cancelAdd.addEventListener("click", () => {
+    addForm.reset();
+    addForm.style.display = "none";
+  });
   let products = [];
   let categories = [];
   let units = [];
