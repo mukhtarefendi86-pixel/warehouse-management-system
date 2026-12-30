@@ -1,8 +1,7 @@
 
 /* WAREHOUSE PRO - DATA BARANG
-   Membaca data produk dari Supabase.
+   Membaca dan menyimpan data produk melalui Supabase.
    Mendukung akun dengan beberapa perusahaan.
-   Tidak mengubah atau menghapus data database.
 */
 
 (function () {
@@ -37,50 +36,64 @@
     </div>
 
     <p id="wpMessage" class="subtitle">Memeriksa data...</p>
-<button id="wpAddButton" type="button"
-  style="padding:11px 18px;margin:12px 0;background:#17324f;color:white;border:0;border-radius:8px;font-weight:bold">
-  + Tambah Barang
-</button>
 
-<form id="wpAddForm" style="display:none;padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0">
+    <button id="wpAddButton" type="button"
+      style="padding:11px 18px;margin:12px 0;background:#17324f;color:white;border:0;border-radius:8px;font-weight:bold">
+      + Tambah Barang
+    </button>
 
-  <h3>Tambah Barang Baru</h3>
+    <form id="wpAddForm"
+      style="display:none;padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0">
 
-  <label>SKU / Kode Barang</label>
-  <input id="wpNewSku" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <h3>Tambah Barang Baru</h3>
 
-  <label>Nama Barang</label>
-  <input id="wpNewName" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <label>SKU / Kode Barang</label>
+      <input id="wpNewSku" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <label>Barcode (opsional)</label>
-  <input id="wpNewBarcode" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <label>Nama Barang</label>
+      <input id="wpNewName" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <label>Kategori</label>
-  <select id="wpNewCategory" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+      <label>Barcode (opsional)</label>
+      <input id="wpNewBarcode"
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <label>Satuan</label>
-  <select id="wpNewUnit" required style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+      <label>Kategori</label>
+      <select id="wpNewCategory"
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
 
-  <label>Harga Beli</label>
-  <input id="wpNewPurchase" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <label>Satuan</label>
+      <select id="wpNewUnit" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
 
-  <label>Harga Jual</label>
-  <input id="wpNewSale" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <label>Harga Beli</label>
+      <input id="wpNewPurchase" type="number" min="0" value="0" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <label>Stok Minimum</label>
-  <input id="wpNewMinimum" type="number" min="0" value="0" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <label>Harga Jual</label>
+      <input id="wpNewSale" type="number" min="0" value="0" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <label>Deskripsi</label>
-  <textarea id="wpNewDescription" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></textarea>
+      <label>Stok Minimum</label>
+      <input id="wpNewMinimum" type="number" min="0" value="0" required
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
-  <button type="submit" style="padding:11px 18px;background:#16834a;color:white;border:0;border-radius:8px">
-    Simpan Barang
-  </button>
+      <label>Deskripsi</label>
+      <textarea id="wpNewDescription"
+        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></textarea>
 
-  <button id="wpCancelAdd" type="button" style="padding:11px 18px;margin-left:5px">
-    Batal
-  </button>
-</form>
+      <button id="wpSaveButton" type="submit"
+        style="padding:11px 18px;background:#16834a;color:white;border:0;border-radius:8px">
+        Simpan Barang
+      </button>
+
+      <button id="wpCancelAdd" type="button"
+        style="padding:11px 18px;margin-left:5px">
+        Batal
+      </button>
+    </form>
+
     <div style="overflow-x:auto">
       <table style="width:100%;border-collapse:collapse;min-width:550px">
         <thead>
@@ -104,9 +117,11 @@
   const categorySelect = document.getElementById("wpCategory");
   const message = document.getElementById("wpMessage");
   const rows = document.getElementById("wpRows");
+
   const addButton = document.getElementById("wpAddButton");
   const addForm = document.getElementById("wpAddForm");
   const cancelAdd = document.getElementById("wpCancelAdd");
+  const saveButton = document.getElementById("wpSaveButton");
 
   const newSku = document.getElementById("wpNewSku");
   const newName = document.getElementById("wpNewName");
@@ -118,14 +133,6 @@
   const newMinimum = document.getElementById("wpNewMinimum");
   const newDescription = document.getElementById("wpNewDescription");
 
-  addButton.addEventListener("click", () => {
-    addForm.style.display = "block";
-  });
-
-  cancelAdd.addEventListener("click", () => {
-    addForm.reset();
-    addForm.style.display = "none";
-  });
   let products = [];
   let categories = [];
   let units = [];
@@ -157,6 +164,9 @@
       return text.includes(keyword) &&
         (!categoryId || item.category_id === categoryId);
     });
+
+    message.textContent = result.length +
+      " barang berhasil dibaca.";
 
     if (!result.length) {
       rows.innerHTML =
@@ -195,6 +205,12 @@
     categorySelect.innerHTML =
       '<option value="">Semua kategori</option>';
 
+    newCategory.innerHTML =
+      '<option value="">Tanpa kategori</option>';
+
+    newUnit.innerHTML =
+      '<option value="">Pilih satuan</option>';
+
     const [productResult, categoryResult, unitResult] =
       await Promise.all([
         window.db.from("products")
@@ -223,71 +239,87 @@
 
     categorySelect.innerHTML =
       '<option value="">Semua kategori</option>' +
-      categories.map(c =>
-        `<option value="${safe(c.id)}">${safe(c.name)}</option>`
-      ).join("");
+      categories.map(function (item) {
+        return `<option value="${safe(item.id)}">${safe(item.name)}</option>`;
+      }).join("");
+
+    newCategory.innerHTML =
+      '<option value="">Tanpa kategori</option>' +
+      categories.map(function (item) {
+        return `<option value="${safe(item.id)}">${safe(item.name)}</option>`;
+      }).join("");
+
+    newUnit.innerHTML =
+      '<option value="">Pilih satuan</option>' +
+      units.map(function (item) {
+        return `<option value="${safe(item.id)}">${safe(item.name)} (${safe(item.abbreviation)})</option>`;
+      }).join("");
+
+    render();
 
     message.textContent =
       products.length + " barang berhasil dibaca.";
-
-    render();
   }
 
   async function initialize() {
     try {
-      const sessionResult = await window.db.auth.getSession();
+      message.textContent = "Memeriksa akun...";
 
-      if (sessionResult.error) throw sessionResult.error;
+      const { data: userData, error: userError } =
+        await window.db.auth.getUser();
 
-      const session = sessionResult.data.session;
+      if (userError) throw userError;
 
-      if (!session) {
+      const user = userData.user;
+
+      if (!user) {
         message.textContent = "Silakan login terlebih dahulu.";
         rows.innerHTML =
           '<tr><td colspan="5">Login diperlukan.</td></tr>';
-        companySelect.innerHTML =
-          '<option value="">Login diperlukan</option>';
         return;
       }
 
-      const memberResult = await window.db
-        .from("company_members")
-        .select("company_id")
-        .eq("user_id", session.user.id);
+      const { data: memberships, error: memberError } =
+        await window.db
+          .from("company_members")
+          .select("company_id")
+          .eq("user_id", user.id);
 
-      if (memberResult.error) throw memberResult.error;
+      if (memberError) throw memberError;
 
-      const companyIds = [
-        ...new Set((memberResult.data || [])
-          .map(member => member.company_id))
-      ];
+      const companyIds = (memberships || []).map(
+        item => item.company_id
+      );
 
       if (!companyIds.length) {
+        companySelect.innerHTML =
+          '<option value="">Belum memiliki perusahaan</option>';
         message.textContent =
-          "Akun belum memiliki keanggotaan perusahaan.";
+          "Akun ini belum terdaftar sebagai anggota perusahaan.";
         rows.innerHTML =
-          '<tr><td colspan="5">Perusahaan tidak ditemukan.</td></tr>';
+          '<tr><td colspan="5">Tidak ada perusahaan.</td></tr>';
         return;
       }
 
-      const companyResult = await window.db
-        .from("companies")
-        .select("id,name")
-        .in("id", companyIds)
-        .order("name");
+      const { data: companyData, error: companyError } =
+        await window.db
+          .from("companies")
+          .select("id,name")
+          .in("id", companyIds)
+          .order("name");
 
-      if (companyResult.error) throw companyResult.error;
+      if (companyError) throw companyError;
 
-      companies = companyResult.data || [];
+      companies = companyData || [];
 
       if (!companies.length) {
-        message.textContent = "Perusahaan tidak dapat diakses.";
+        message.textContent = "Perusahaan tidak dapat dimuat.";
         return;
       }
 
-      companySelect.innerHTML = companies.map(company =>
-        `<option value="${safe(company.id)}">${safe(company.name)}</option>`
-      ).join("");
+      companySelect.innerHTML = companies.map(function (company) {
+        return `<option value="${safe(company.id)}">${safe(company.name)}</option>`;
+      }).join("");
 
       await loadProducts(companies[0].id);
 
@@ -300,27 +332,93 @@
     }
   }
 
+  addButton.addEventListener("click", function () {
+    if (!companySelect.value) {
+      alert("Pilih perusahaan terlebih dahulu.");
+      return;
+    }
+
+    addForm.style.display = "block";
+  });
+
+  cancelAdd.addEventListener("click", function () {
+    addForm.reset();
+    addForm.style.display = "none";
+  });
+
   companySelect.addEventListener("change", async function () {
     if (!this.value) return;
 
     message.textContent = "Mengganti perusahaan...";
+
     try {
+      addForm.reset();
+      addForm.style.display = "none";
       await loadProducts(this.value);
     } catch (error) {
-      console.error("Data Barang:", error);
+      console.error("Gagal memuat perusahaan:", error);
       message.textContent =
         "Gagal memuat perusahaan: " + error.message;
-      rows.innerHTML =
-        '<tr><td colspan="5">Data tidak dapat dimuat.</td></tr>';
     }
   });
 
   search.addEventListener("input", render);
   categorySelect.addEventListener("change", render);
-window.db.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session) {
-    setTimeout(() => initialize(), 0);
-  }
-});
+
+  addForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const companyId = companySelect.value;
+
+    if (!companyId) {
+      alert("Pilih perusahaan terlebih dahulu.");
+      return;
+    }
+
+    if (!newUnit.value) {
+      alert("Pilih satuan barang terlebih dahulu.");
+      return;
+    }
+
+    const dataBarang = {
+      company_id: companyId,
+      sku: newSku.value.trim(),
+      name: newName.value.trim(),
+      barcode: newBarcode.value.trim() || null,
+      category_id: newCategory.value || null,
+      unit_id: newUnit.value,
+      purchase_price: Number(newPurchase.value || 0),
+      sale_price: Number(newSale.value || 0),
+      minimum_stock: Number(newMinimum.value || 0),
+      description: newDescription.value.trim()
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Menyimpan...";
+
+    try {
+      const { error } = await window.db
+        .from("products")
+        .insert(dataBarang);
+
+      if (error) throw error;
+
+      alert("Barang berhasil disimpan!");
+
+      addForm.reset();
+      addForm.style.display = "none";
+
+      await loadProducts(companyId);
+
+    } catch (error) {
+      console.error("Simpan barang:", error);
+      alert("Gagal menyimpan barang: " + error.message);
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Simpan Barang";
+    }
+  });
+
   initialize();
+
 })();
