@@ -253,6 +253,10 @@
 
   search.addEventListener("input", render);
   categorySelect.addEventListener("change", render);
-
+window.db.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session) {
+    setTimeout(() => initialize(), 0);
+  }
+});
   initialize();
 })();
