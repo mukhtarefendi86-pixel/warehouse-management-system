@@ -1,6 +1,6 @@
 
 /* WAREHOUSE PRO - DATA BARANG
-   Membaca dan menyimpan data produk melalui Supabase.
+   Tambah, lihat, cari, filter, dan edit data barang melalui Supabase.
    Mendukung akun dengan beberapa perusahaan.
 */
 
@@ -18,84 +18,65 @@
 
     <div style="margin:15px 0">
       <label for="wpCompany"><b>Pilih Perusahaan</b></label>
-      <select id="wpCompany"
-        style="display:block;width:100%;max-width:400px;padding:11px;margin-top:7px;border:1px solid #dce3eb;border-radius:8px">
+      <select id="wpCompany" style="display:block;width:100%;max-width:400px;padding:11px;margin-top:7px;border:1px solid #dce3eb;border-radius:8px">
         <option value="">Memuat perusahaan...</option>
       </select>
     </div>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0">
-      <input id="wpSearch" type="search"
-        placeholder="Cari nama barang, SKU, atau barcode"
-        style="flex:1;min-width:180px;padding:11px;border:1px solid #dce3eb;border-radius:8px">
-
-      <select id="wpCategory"
-        style="padding:11px;border:1px solid #dce3eb;border-radius:8px">
+      <input id="wpSearch" type="search" placeholder="Cari nama barang, SKU, atau barcode" style="flex:1;min-width:180px;padding:11px;border:1px solid #dce3eb;border-radius:8px">
+      <select id="wpCategory" style="padding:11px;border:1px solid #dce3eb;border-radius:8px">
         <option value="">Semua kategori</option>
       </select>
     </div>
 
     <p id="wpMessage" class="subtitle">Memeriksa data...</p>
 
-    <button id="wpAddButton" type="button"
-      style="padding:11px 18px;margin:12px 0;background:#17324f;color:white;border:0;border-radius:8px;font-weight:bold">
+    <button id="wpAddButton" type="button" style="padding:11px 18px;margin:12px 0;background:#17324f;color:white;border:0;border-radius:8px;font-weight:bold">
       + Tambah Barang
     </button>
 
-    <form id="wpAddForm"
-      style="display:none;padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0">
-
-      <h3>Tambah Barang Baru</h3>
+    <form id="wpAddForm" style="display:none;padding:15px;border:1px solid #ddd;border-radius:10px;margin:12px 0">
+      <h3 id="wpFormTitle">Tambah Barang Baru</h3>
 
       <label>SKU / Kode Barang</label>
-      <input id="wpNewSku" required
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewSku" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Nama Barang</label>
-      <input id="wpNewName" required
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewName" required style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Barcode (opsional)</label>
-      <input id="wpNewBarcode"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewBarcode" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Kategori</label>
-      <select id="wpNewCategory"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+      <select id="wpNewCategory" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
 
       <label>Satuan</label>
-      <select id="wpNewUnit" required
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
+      <select id="wpNewUnit" required style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
 
       <label>Harga Beli</label>
-      <input id="wpNewPurchase" type="number" min="0" placeholder="0"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewPurchase" type="number" min="0" placeholder="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Harga Jual</label>
-      <input id="wpNewSale" type="number" min="0" placeholder="0"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewSale" type="number" min="0" placeholder="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Stok Minimum</label>
-      <input id="wpNewMinimum" type="number" min="0" placeholder="0"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px">
+      <input id="wpNewMinimum" type="number" min="0" placeholder="0" style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Deskripsi</label>
-      <textarea id="wpNewDescription"
-        style="display:block;width:100%;padding:10px;margin:6px 0 12px"></textarea>
+      <textarea id="wpNewDescription" style="display:block;width:100%;padding:10px;margin:6px 0 12px"></textarea>
 
-      <button id="wpSaveButton" type="submit"
-        style="padding:11px 18px;background:#16834a;color:white;border:0;border-radius:8px">
+      <button id="wpSaveButton" type="submit" style="padding:11px 18px;background:#16834a;color:white;border:0;border-radius:8px">
         Simpan Barang
       </button>
 
-      <button id="wpCancelAdd" type="button"
-        style="padding:11px 18px;margin-left:5px">
+      <button id="wpCancelAdd" type="button" style="padding:11px 18px;margin-left:5px">
         Batal
       </button>
     </form>
 
     <div style="overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;min-width:550px">
+      <table style="width:100%;border-collapse:collapse;min-width:620px">
         <thead>
           <tr>
             <th>SKU</th>
@@ -103,10 +84,11 @@
             <th>Kategori</th>
             <th>Satuan</th>
             <th>Status</th>
+            <th>Aksi</th>
           </tr>
         </thead>
         <tbody id="wpRows">
-          <tr><td colspan="5">Memuat data...</td></tr>
+          <tr><td colspan="6">Memuat data...</td></tr>
         </tbody>
       </table>
     </div>
@@ -122,6 +104,7 @@
   const addForm = document.getElementById("wpAddForm");
   const cancelAdd = document.getElementById("wpCancelAdd");
   const saveButton = document.getElementById("wpSaveButton");
+  const formTitle = document.getElementById("wpFormTitle");
 
   const newSku = document.getElementById("wpNewSku");
   const newName = document.getElementById("wpNewName");
@@ -136,7 +119,9 @@
   let products = [];
   let categories = [];
   let units = [];
-  let companies = [];
+  let currentUserId = null;
+  let currentRole = "viewer";
+  let editingId = null;
 
   function safe(value) {
     return String(value ?? "").replace(/[&<>"']/g, function (char) {
@@ -148,6 +133,23 @@
         "'": "&#39;"
       }[char];
     });
+  }
+
+  function canEdit() {
+    return ["owner", "admin", "warehouse_staff"].includes(currentRole);
+  }
+
+  function canEditCode() {
+    return ["owner", "admin"].includes(currentRole);
+  }
+
+  function resetForm() {
+    editingId = null;
+    addForm.reset();
+    formTitle.textContent = "Tambah Barang Baru";
+    saveButton.textContent = "Simpan Barang";
+    newSku.disabled = false;
+    newBarcode.disabled = false;
   }
 
   function render() {
@@ -170,7 +172,7 @@
 
     if (!result.length) {
       rows.innerHTML =
-        '<tr><td colspan="5">Belum ada barang yang ditemukan.</td></tr>';
+        '<tr><td colspan="6">Belum ada barang yang ditemukan.</td></tr>';
       return;
     }
 
@@ -189,6 +191,9 @@
               ${item.is_active ? "Aktif" : "Nonaktif"}
             </span>
           </td>
+          <td>
+            ${canEdit() ? `<button type="button" class="wpEditButton" data-id="${safe(item.id)}">Edit</button>` : "—"}
+          </td>
         </tr>
       `;
     }).join("");
@@ -200,7 +205,7 @@
     units = [];
 
     rows.innerHTML =
-      '<tr><td colspan="5">Memuat data...</td></tr>';
+      '<tr><td colspan="6">Memuat data...</td></tr>';
 
     categorySelect.innerHTML =
       '<option value="">Semua kategori</option>';
@@ -214,7 +219,7 @@
     const [productResult, categoryResult, unitResult] =
       await Promise.all([
         window.db.from("products")
-          .select("id,company_id,category_id,unit_id,sku,barcode,name,is_active")
+          .select("id,company_id,category_id,unit_id,sku,barcode,name,purchase_price,sale_price,minimum_stock,description,is_active")
           .eq("company_id", companyId)
           .order("name"),
 
@@ -261,6 +266,20 @@
       products.length + " barang berhasil dibaca.";
   }
 
+  async function loadRole(companyId) {
+    const { data, error } = await window.db
+      .from("company_members")
+      .select("role")
+      .eq("company_id", companyId)
+      .eq("user_id", currentUserId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    currentRole = data ? data.role : "viewer";
+    addButton.style.display = canEdit() ? "" : "none";
+  }
+
   async function initialize() {
     try {
       message.textContent = "Memeriksa akun...";
@@ -275,14 +294,17 @@
       if (!user) {
         message.textContent = "Silakan login terlebih dahulu.";
         rows.innerHTML =
-          '<tr><td colspan="5">Login diperlukan.</td></tr>';
+          '<tr><td colspan="6">Login diperlukan.</td></tr>';
+        addButton.style.display = "none";
         return;
       }
+
+      currentUserId = user.id;
 
       const { data: memberships, error: memberError } =
         await window.db
           .from("company_members")
-          .select("company_id")
+          .select("company_id,role")
           .eq("user_id", user.id);
 
       if (memberError) throw memberError;
@@ -297,7 +319,8 @@
         message.textContent =
           "Akun ini belum terdaftar sebagai anggota perusahaan.";
         rows.innerHTML =
-          '<tr><td colspan="5">Tidak ada perusahaan.</td></tr>';
+          '<tr><td colspan="6">Tidak ada perusahaan.</td></tr>';
+        addButton.style.display = "none";
         return;
       }
 
@@ -310,7 +333,7 @@
 
       if (companyError) throw companyError;
 
-      companies = companyData || [];
+      const companies = companyData || [];
 
       if (!companies.length) {
         message.textContent = "Perusahaan tidak dapat dimuat.";
@@ -321,6 +344,7 @@
         return `<option value="${safe(company.id)}">${safe(company.name)}</option>`;
       }).join("");
 
+      await loadRole(companies[0].id);
       await loadProducts(companies[0].id);
 
     } catch (error) {
@@ -328,7 +352,7 @@
       message.textContent =
         "Data belum dapat dimuat: " + error.message;
       rows.innerHTML =
-        '<tr><td colspan="5">Periksa koneksi dan hak akses database.</td></tr>';
+        '<tr><td colspan="6">Periksa koneksi dan hak akses database.</td></tr>';
     }
   }
 
@@ -338,11 +362,17 @@
       return;
     }
 
+    if (!canEdit()) {
+      alert("Akun ini hanya memiliki izin melihat data.");
+      return;
+    }
+
+    resetForm();
     addForm.style.display = "block";
   });
 
   cancelAdd.addEventListener("click", function () {
-    addForm.reset();
+    resetForm();
     addForm.style.display = "none";
   });
 
@@ -352,14 +382,53 @@
     message.textContent = "Mengganti perusahaan...";
 
     try {
-      addForm.reset();
+      resetForm();
       addForm.style.display = "none";
+
+      await loadRole(this.value);
       await loadProducts(this.value);
+
     } catch (error) {
       console.error("Gagal memuat perusahaan:", error);
       message.textContent =
         "Gagal memuat perusahaan: " + error.message;
     }
+  });
+
+  rows.addEventListener("click", function (event) {
+    const button = event.target.closest(".wpEditButton");
+
+    if (!button || !canEdit()) return;
+
+    const item = products.find(
+      product => product.id === button.dataset.id
+    );
+
+    if (!item) return;
+
+    editingId = item.id;
+
+    formTitle.textContent = "Edit Data Barang";
+    saveButton.textContent = "Simpan Perubahan";
+
+    newSku.value = item.sku || "";
+    newName.value = item.name || "";
+    newBarcode.value = item.barcode || "";
+    newCategory.value = item.category_id || "";
+    newUnit.value = item.unit_id || "";
+    newPurchase.value = item.purchase_price ?? 0;
+    newSale.value = item.sale_price ?? 0;
+    newMinimum.value = item.minimum_stock ?? 0;
+    newDescription.value = item.description || "";
+
+    newSku.disabled = !canEditCode();
+    newBarcode.disabled = !canEditCode();
+
+    addForm.style.display = "block";
+    addForm.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
 
   search.addEventListener("input", render);
@@ -393,29 +462,65 @@
       description: newDescription.value.trim()
     };
 
+    if (!dataBarang.sku || !dataBarang.name) {
+      alert("SKU dan Nama Barang wajib diisi.");
+      return;
+    }
+
     saveButton.disabled = true;
     saveButton.textContent = "Menyimpan...";
 
     try {
-      const { error } = await window.db
-        .from("products")
-        .insert(dataBarang);
+      if (editingId) {
+        const updateData = { ...dataBarang };
 
-      if (error) throw error;
+        if (!canEditCode()) {
+          delete updateData.sku;
+          delete updateData.barcode;
+        }
 
-      alert("Barang berhasil disimpan!");
+        const { data: updated, error } = await window.db
+          .from("products")
+          .update(updateData)
+          .eq("id", editingId)
+          .eq("company_id", companyId)
+          .select("id")
+          .maybeSingle();
 
-      addForm.reset();
+        if (error) throw error;
+
+        if (!updated) {
+          throw new Error(
+            "Data tidak berubah. Periksa hak akses akun atau muat ulang halaman."
+          );
+        }
+
+        alert("Data barang berhasil diperbarui!");
+
+      } else {
+        const { error } = await window.db
+          .from("products")
+          .insert(dataBarang);
+
+        if (error) throw error;
+
+        alert("Barang berhasil disimpan!");
+      }
+
+      resetForm();
       addForm.style.display = "none";
 
       await loadProducts(companyId);
 
     } catch (error) {
-      console.error("Simpan barang:", error);
-      alert("Gagal menyimpan barang: " + error.message);
+      console.error("Simpan data barang:", error);
+      alert("Gagal menyimpan data barang: " + error.message);
+
     } finally {
       saveButton.disabled = false;
-      saveButton.textContent = "Simpan Barang";
+      saveButton.textContent = editingId
+        ? "Simpan Perubahan"
+        : "Simpan Barang";
     }
   });
 
