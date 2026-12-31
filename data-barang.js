@@ -68,15 +68,15 @@
         style="display:block;width:100%;padding:10px;margin:6px 0 12px"></select>
 
       <label>Harga Beli</label>
-      <input id="wpNewPurchase" type="number" min="0" value="0" required
+      <input id="wpNewPurchase" type="number" min="0" placeholder="0"
         style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Harga Jual</label>
-      <input id="wpNewSale" type="number" min="0" value="0" required
+      <input id="wpNewSale" type="number" min="0" placeholder="0"
         style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Stok Minimum</label>
-      <input id="wpNewMinimum" type="number" min="0" value="0" required
+      <input id="wpNewMinimum" type="number" min="0" placeholder="0"
         style="display:block;width:100%;padding:10px;margin:6px 0 12px">
 
       <label>Deskripsi</label>
