@@ -591,6 +591,10 @@ logoutBtn.addEventListener('click', async function () {
   logoutBtn.textContent = 'KELUAR';
 });
 </script>
-<script src="data-barang.js?v=3"></script>
+<script>
+  const wpScript = document.createElement("script");
+  wpScript.src = "data-barang.js?v=" + Date.now();
+  document.body.appendChild(wpScript);
+</script>
 </body>
 </html>
